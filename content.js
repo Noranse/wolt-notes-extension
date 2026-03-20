@@ -183,7 +183,15 @@ function shouldRepositionButton() {
   if (!wrapper) return true;
 
   const preferredAnchor = findPreferredRatingAnchorQuick();
-  if (!preferredAnchor || !preferredAnchor.parentElement) return false;
+  if (!preferredAnchor || !preferredAnchor.parentElement) {
+    // Rating chip was unmounted (SPA re-render). Remove stale wrapper so we can
+    // recreate it in the correct place once rating appears again.
+    if (wrapper.parentElement) {
+      wrapper.remove();
+      log("shouldRepositionButton: removed stale wrapper, waiting for rating");
+    }
+    return false;
+  }
 
   return (
     wrapper.parentElement !== preferredAnchor.parentElement ||
@@ -222,13 +230,11 @@ async function upsertButton() {
 
   const anchorParent = anchor.parentElement;
   if (anchorParent) {
-    const desiredNextSibling = anchor.nextElementSibling;
     const isPlacedCorrectly =
-      wrapper.parentElement === anchorParent &&
-      (desiredNextSibling ? wrapper === desiredNextSibling : wrapper === anchorParent.lastElementChild);
+      wrapper.parentElement === anchorParent && wrapper.previousElementSibling === anchor;
 
     if (!isPlacedCorrectly) {
-      anchorParent.insertBefore(wrapper, anchor.nextSibling);
+      anchor.insertAdjacentElement("afterend", wrapper);
       log("upsertButton: wrapper positioned after rating");
     }
   } else if (!wrapper.parentElement) {
