@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolt Personal Notes</title>
+    <style>
+      body {
+        margin: 0;
+        width: 320px;
+        font-family: Arial, sans-serif;
+        color: #202125;
+      }
+      .root {
+        padding: 12px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 14px;
+      }
+      p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: #4a4a4a;
+      }
+      ul {
+        margin: 0;
+        padding-left: 18px;
+        max-height: 220px;
+        overflow: auto;
+      }
+      li {
+        margin-bottom: 6px;
+        font-size: 12px;
+      }
+      .muted {
+        color: #6b6b6b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="root">
+      <h2>Saved venues</h2>
+      <p>Open a Wolt venue page and click the button near rating.</p>
+      <ul id="venues-list"></ul>
+      <p id="empty" class="muted" hidden>No saved notes yet.</p>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

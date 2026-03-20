@@ -1,0 +1,93 @@
+.wolt-personal-note-anchor {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.wolt-personal-note-btn {
+  border: 1px solid #00aecd;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  background: #e9fbff;
+  color: #005c6e;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.wolt-personal-note-btn:hover {
+  background: #d8f6fd;
+  border-color: #0098b6;
+  transform: translateY(-1px);
+}
+
+.wolt-personal-note-panel {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  width: 320px;
+  z-index: 2147483647;
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  padding: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.wolt-personal-note-panel h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.wolt-personal-note-panel label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #474747;
+}
+
+.wolt-personal-note-panel select,
+.wolt-personal-note-panel textarea {
+  width: 100%;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.wolt-personal-note-panel textarea {
+  min-height: 90px;
+  resize: vertical;
+  margin-top: 4px;
+}
+
+.wolt-personal-note-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.wolt-personal-note-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.wolt-personal-note-save {
+  background: #00c2e8;
+  color: #ffffff;
+}
+
+.wolt-personal-note-close {
+  background: #f0f0f0;
+  color: #2a2a2a;
+}

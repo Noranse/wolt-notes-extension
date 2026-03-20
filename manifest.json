@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Wolt Personal Notes",
+  "version": "1.0.0",
+  "description": "Personal rating and notes for Wolt venues.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://wolt.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://wolt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Wolt Personal Notes",
+    "default_popup": "popup.html"
+  }
+}
